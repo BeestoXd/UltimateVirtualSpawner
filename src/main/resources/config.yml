@@ -2,8 +2,8 @@
 #  UltimateVirtualSpawner - core settings
 #
 #  Supported server software:
-#    Paper / Spigot / Bukkit : 1.21.10 - 26.2
-#    Folia                   : 1.21.11 - 26.2
+#    Paper / Spigot / Bukkit : 1.21.10 - 26.4.x
+#    Folia                   : 1.21.11 - 26.4.x
 #
 #  Spawner behaviour lives in spawners.yml, GUI layouts in menus.yml,
 #  chat text in messages.yml and sound effects in sounds.yml.

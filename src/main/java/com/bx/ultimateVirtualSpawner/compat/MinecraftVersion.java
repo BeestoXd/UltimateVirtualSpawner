@@ -3,6 +3,7 @@ package com.bx.ultimateVirtualSpawner.compat;
 import org.bukkit.Bukkit;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -101,8 +102,14 @@ public final class MinecraftVersion implements Comparable<MinecraftVersion> {
         return other == null || compareTo(other) >= 0;
     }
 
+    // A maximum also covers its patch releases: 26.4 includes 26.4.1.
     public boolean isAtMost(MinecraftVersion other) {
-        return other == null || compareTo(other) <= 0;
+        if (other == null || compareTo(other) <= 0) {
+            return true;
+        }
+        return components.length > other.components.length
+                && Arrays.equals(components, 0, other.components.length,
+                        other.components, 0, other.components.length);
     }
 
     public boolean isWithin(MinecraftVersion minimum, MinecraftVersion maximum) {

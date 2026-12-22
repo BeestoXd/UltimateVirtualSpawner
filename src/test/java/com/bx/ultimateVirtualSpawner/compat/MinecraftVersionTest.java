@@ -15,13 +15,15 @@ class MinecraftVersionTest {
 
     private static final MinecraftVersion PAPER_MIN = MinecraftVersion.parse("1.21.10");
     private static final MinecraftVersion FOLIA_MIN = MinecraftVersion.parse("1.21.11");
-    private static final MinecraftVersion MAX = MinecraftVersion.parse("26.2");
+    private static final MinecraftVersion MAX = MinecraftVersion.parse("26.4");
 
     @ParameterizedTest
     @CsvSource({
             "1.21.10-R0.1-SNAPSHOT, 1.21.10",
             "1.21.11-R0.1-SNAPSHOT, 1.21.11",
             "26.2-R0.1-SNAPSHOT,    26.2",
+            "26.3.build.31-stable,  26.3",
+            "26.4.1.build.81-alpha, 26.4.1",
             "1.21.10,               1.21.10",
             "1.21.11-pre2,          1.21.11",
             "26.2 (MC: 26.2),       26.2",
@@ -66,15 +68,15 @@ class MinecraftVersionTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"1.21.10", "1.21.11", "1.21.99", "26.1", "26.2"})
-    @DisplayName("Paper/Spigot/Bukkit accepts 1.21.10 through 26.2")
+    @ValueSource(strings = {"1.21.10", "1.21.11", "1.21.99", "26.1", "26.2", "26.3", "26.4", "26.4.1", "26.4.2"})
+    @DisplayName("Paper/Spigot/Bukkit accepts 1.21.10 through 26.4.x")
     void acceptsPaperRange(String raw) {
         assertTrue(MinecraftVersion.parse(raw).isWithin(PAPER_MIN, MAX), raw + " should be supported on Paper");
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"1.21.9", "1.21", "1.20.6", "1.8.8", "26.3", "27.1"})
-    @DisplayName("Paper/Spigot/Bukkit rejects anything outside 1.21.10 - 26.2")
+    @ValueSource(strings = {"1.21.9", "1.21", "1.20.6", "1.8.8", "26.5", "27.1"})
+    @DisplayName("Paper/Spigot/Bukkit rejects anything outside 1.21.10 - 26.4.x")
     void rejectsOutsidePaperRange(String raw) {
         assertFalse(MinecraftVersion.parse(raw).isWithin(PAPER_MIN, MAX), raw + " should be rejected on Paper");
     }
@@ -86,8 +88,8 @@ class MinecraftVersionTest {
         assertTrue(boundary.isWithin(PAPER_MIN, MAX), "1.21.10 is valid on Paper");
         assertFalse(boundary.isWithin(FOLIA_MIN, MAX), "1.21.10 is below the Folia minimum");
         assertTrue(MinecraftVersion.parse("1.21.11").isWithin(FOLIA_MIN, MAX));
-        assertTrue(MinecraftVersion.parse("26.2").isWithin(FOLIA_MIN, MAX));
-        assertFalse(MinecraftVersion.parse("26.3").isWithin(FOLIA_MIN, MAX));
+        assertTrue(MinecraftVersion.parse("26.4.1").isWithin(FOLIA_MIN, MAX));
+        assertFalse(MinecraftVersion.parse("26.5").isWithin(FOLIA_MIN, MAX));
     }
 
     @Test
