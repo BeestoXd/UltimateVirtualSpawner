@@ -24,14 +24,14 @@
         <folia.supported>true</folia.supported>
         <minecraft.api.version>1.21.10</minecraft.api.version>
         <server.variant>paper-spigot</server.variant>
-        <server.supported.range>1.21.10-26.2</server.supported.range>
+        <server.supported.range>1.21.10-26.4</server.supported.range>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <paper.supported.min>1.21.10</paper.supported.min>
-        <paper.supported.max>26.2</paper.supported.max>
+        <paper.supported.max>26.4</paper.supported.max>
         <folia.supported.min>1.21.11</folia.supported.min>
-        <folia.supported.max>26.2</folia.supported.max>
-        <folia.supported.range>1.21.11-26.2</folia.supported.range>
+        <folia.supported.max>26.4</folia.supported.max>
+        <folia.supported.range>1.21.11-26.4</folia.supported.range>
 
         <sqlite.version>3.53.2.1</sqlite.version>
         <mysql.version>9.5.0</mysql.version>

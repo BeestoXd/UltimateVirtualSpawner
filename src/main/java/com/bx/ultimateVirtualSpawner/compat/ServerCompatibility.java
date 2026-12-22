@@ -15,9 +15,9 @@ import java.util.logging.Logger;
 public final class ServerCompatibility {
 
     public static final String DEFAULT_PAPER_MIN = "1.21.10";
-    public static final String DEFAULT_PAPER_MAX = "26.2";
+    public static final String DEFAULT_PAPER_MAX = "26.4";
     public static final String DEFAULT_FOLIA_MIN = "1.21.11";
-    public static final String DEFAULT_FOLIA_MAX = "26.2";
+    public static final String DEFAULT_FOLIA_MAX = "26.4";
 
     private static final String RESOURCE = "compatibility.properties";
 
@@ -106,7 +106,7 @@ public final class ServerCompatibility {
         if (minimum != null && detected.compareTo(minimum) < 0) {
             return new Result(false, Failure.TOO_OLD, target, detected, minimum, maximum, detected.raw());
         }
-        if (maximum != null && detected.compareTo(maximum) > 0) {
+        if (!detected.isAtMost(maximum)) {
             return new Result(false, Failure.TOO_NEW, target, detected, minimum, maximum, detected.raw());
         }
         return new Result(true, Failure.NONE, target, detected, minimum, maximum, detected.raw());

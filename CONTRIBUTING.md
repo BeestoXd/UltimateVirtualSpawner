@@ -56,7 +56,7 @@ Test on **Paper** at minimum. If your change touches world access, scheduling, o
 `tasks/` or `listeners/`, also test on **Folia**: the region scheduler behaves differently and a
 change that works on Paper can deadlock or throw there.
 
-Supported ranges are Paper/Spigot/Bukkit `1.21.10`–`26.2` and Folia `1.21.11`–`26.2`. To start on
+Supported ranges are Paper/Spigot/Bukkit `1.21.10`–`26.4.x` and Folia `1.21.11`–`26.4.x`. To start on
 an unsupported build for testing, set `COMPATIBILITY.STRICT: false` or `COMPATIBILITY.ENABLED: false`
 in `config.yml`.
 

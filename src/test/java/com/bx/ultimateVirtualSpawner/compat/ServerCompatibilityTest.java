@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ServerCompatibilityTest {
 
     private static ServerCompatibility gate(ServerPlatform platform) {
-        return ServerCompatibility.forRanges(platform, "1.21.10", "26.2", "1.21.11", "26.2");
+        return ServerCompatibility.forRanges(platform, "1.21.10", "26.4", "1.21.11", "26.4");
     }
 
     private static ServerCompatibility.Result evaluate(ServerPlatform platform, String version) {
@@ -26,10 +26,13 @@ class ServerCompatibilityTest {
             "PAPER,  1.21.10",
             "PAPER,  1.21.11",
             "PAPER,  26.2",
+            "PAPER,  26.4.1",
             "SPIGOT, 1.21.10",
             "BUKKIT, 1.21.10",
             "FOLIA,  1.21.11",
-            "FOLIA,  26.2"
+            "FOLIA,  26.2",
+            "FOLIA,  26.3",
+            "FOLIA,  26.4.1"
     })
     @DisplayName("supported combinations enable cleanly")
     void acceptsSupportedCombinations(ServerPlatform platform, String version) {
@@ -43,12 +46,12 @@ class ServerCompatibilityTest {
             "PAPER,  1.21.9,  TOO_OLD",
             "PAPER,  1.20.6,  TOO_OLD",
             "PAPER,  1.8.8,   TOO_OLD",
-            "PAPER,  26.3,    TOO_NEW",
+            "PAPER,  26.5,    TOO_NEW",
             "PAPER,  27.1,    TOO_NEW",
             "SPIGOT, 1.21.9,  TOO_OLD",
-            "BUKKIT, 26.3,    TOO_NEW",
+            "BUKKIT, 26.5,    TOO_NEW",
             "FOLIA,  1.21.10, TOO_OLD",
-            "FOLIA,  26.3,    TOO_NEW"
+            "FOLIA,  26.5,    TOO_NEW"
     })
     @DisplayName("unsupported combinations are rejected with the right reason")
     void rejectsUnsupportedCombinations(ServerPlatform platform, String version,
@@ -63,8 +66,8 @@ class ServerCompatibilityTest {
     void foliaBoundaryDiffersFromPaper() {
         assertTrue(evaluate(ServerPlatform.PAPER, "1.21.10").compatible());
         assertFalse(evaluate(ServerPlatform.FOLIA, "1.21.10").compatible());
-        assertEquals("1.21.10 - 26.2", evaluate(ServerPlatform.PAPER, "1.21.10").rangeLabel());
-        assertEquals("1.21.11 - 26.2", evaluate(ServerPlatform.FOLIA, "1.21.10").rangeLabel());
+        assertEquals("1.21.10 - 26.4", evaluate(ServerPlatform.PAPER, "1.21.10").rangeLabel());
+        assertEquals("1.21.11 - 26.4", evaluate(ServerPlatform.FOLIA, "1.21.10").rangeLabel());
     }
 
     @Test
@@ -94,8 +97,8 @@ class ServerCompatibilityTest {
         assertTrue(joined.contains("FAILED TO ENABLE"), joined);
         assertTrue(joined.contains("TOO OLD"), joined);
         assertTrue(joined.contains("Folia"), joined);
-        assertTrue(joined.contains("1.21.11 - 26.2"), joined);
-        assertTrue(joined.contains("Paper / Spigot / Bukkit : 1.21.10 - 26.2"), joined);
+        assertTrue(joined.contains("1.21.11 - 26.4"), joined);
+        assertTrue(joined.contains("Paper / Spigot / Bukkit : 1.21.10 - 26.4"), joined);
 
         List<String> framed = banner.stream().filter(line -> line.startsWith("|") || line.startsWith("+")).toList();
         int width = framed.get(0).length();

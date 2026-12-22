@@ -14,8 +14,8 @@ cycle it rolls its drop table and deposits the result straight into its own virt
 
 | Software                  | Minecraft range |
 |---------------------------|-----------------|
-| Paper / Spigot / Bukkit   | `1.21.10` – `26.2` |
-| Folia                     | `1.21.11` – `26.2` |
+| Paper / Spigot / Bukkit   | `1.21.10` – `26.4.x` |
+| Folia                     | `1.21.11` – `26.4.x` |
 
 Escape hatches live in `config.yml` under `COMPATIBILITY`:
 
